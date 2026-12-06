@@ -52,12 +52,19 @@ func main() {
 		return counts[i].count > counts[j].count
 	})
 
-	var product int64 = 1
+	var mostProduct int64 = 1
 	for i := range 3 {
 		result, _ := strconv.ParseInt(counts[i].id, 10, 64)
-		product *= result
+		mostProduct *= result
 	}
-	fmt.Println(product)
+	fmt.Printf("Product of most used IDs: %d\n", mostProduct)
+
+	var leastProduct int64 = 1
+	for i := len(counts) - 1; i > len(counts)-4; i-- {
+		result, _ := strconv.ParseInt(counts[i].id, 10, 64)
+		leastProduct *= result
+	}
+	fmt.Printf("Product of least used IDs: %d\n", leastProduct)
 }
 
 func readInputFile() ([]string, error) {
