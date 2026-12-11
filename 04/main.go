@@ -5,11 +5,13 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 )
 
 const (
 	inputFileName = "input.txt"
-	// inputFileName = "sample.txt"
+	// inputFileName = "sample1.txt"
+	// inputFileName = "sample2.txt"
 )
 
 func main() {
@@ -19,10 +21,12 @@ func main() {
 		os.Exit(1)
 	}
 
-	count := 0
-	for _, barcode := range input {
-		count += minimumInstructions(barcode)
+	var barcode strings.Builder
+	for _, line := range input {
+		barcode.WriteString(line)
 	}
+
+	count := minimumInstructions(barcode.String())
 	fmt.Println(count)
 }
 
