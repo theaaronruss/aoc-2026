@@ -9,27 +9,30 @@ import (
 func main() {
 	buttons := strings.Split(input, " ")
 	results := make(map[int]struct{})
-	pressButton(0, results, buttons, "", 0)
+	pressButton(0, results, buttons, "")
 	sum := 0
 	for key := range results {
 		sum += key
 	}
-	fmt.Printf("Part 1: %d\n", sum)
+	fmt.Println(sum)
 }
 
-func pressButton(currValue int, results map[int]struct{}, buttons []string, button string, level int) {
-	if level > 3 {
-		return
-	}
-
+func pressButton(currValue int, results map[int]struct{}, buttons []string, button string) {
 	if button == "" {
 		results[0] = struct{}{}
 	} else {
-		currValue = callButton(currValue, button)
+		newValue := callButton(currValue, button)
+		if _, ok := results[newValue]; ok {
+			return
+		}
+		if newValue > 9999 {
+			return
+		}
+		currValue = newValue
 		results[currValue] = struct{}{}
 	}
 	for _, b := range buttons {
-		pressButton(currValue, results, buttons, b, level+1)
+		pressButton(currValue, results, buttons, b)
 	}
 }
 
@@ -100,6 +103,6 @@ func backspace(currValue int) int {
 }
 
 const (
-	// input = "[oct] [*5] [bksp] [1->9] [6] [*7] [0->7] [/3] [1]" // input
-	input = "[9] [*9] [/2] [1->9] [oct] [bksp]" // sample
+	input = "[oct] [*5] [bksp] [1->9] [6] [*7] [0->7] [/3] [1]" // input
+	// input = "[9] [*9] [/2] [1->9] [oct] [bksp]" // sample
 )
